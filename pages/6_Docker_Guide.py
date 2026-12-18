@@ -1,0 +1,17 @@
+import streamlit as st
+
+st.set_page_config(page_title="Docker | GitVision", page_icon="🐳", layout="wide")
+st.title("🐳 Docker & Containerization")
+st.caption("Run GitVision in a reproducible container environment.")
+st.metric("Application port", "8501")
+st.metric("Base image", "Python 3.12 slim")
+st.markdown("### Build the image")
+st.code("docker build -t gitvision .", language="powershell")
+st.markdown("### Run the application")
+st.code("docker run --rm -p 8501:8501 gitvision", language="powershell")
+st.markdown("### Open GitVision")
+st.code("http://localhost:8501", language="text")
+st.markdown("### Analyze a local repository from Docker")
+st.write("Mount the repository into the container as a read-only volume, then enter the container path in the Local repository field.")
+st.code('docker run --rm -p 8501:8501 -v "C:\\path\\to\\your\\repo:/repos/sample:ro" gitvision', language="powershell")
+st.warning("Docker must be installed and running on your computer. These commands are instructions; this page does not detect or control the Docker daemon.")
